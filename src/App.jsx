@@ -4,7 +4,16 @@ import { Home } from './components/Home'
 import { CourseList } from './components/CourseList'
 import { CourseDetail } from './components/CourseDetail'
 import { Admin } from './components/Admin'
+import { Departments } from './components/Departments'
 import { Subscription } from "./components/Subscription";
+import { BTech } from './components/BTech'
+import { MCA } from './components/MCA'
+import { MBA } from './components/MBA'
+import { AI } from './components/AI'
+import { DepartmentsOverview } from './components/DepartmentsOverview'
+import { RegularCourses } from './components/RegularCourses'
+import { AdvancedCourses } from './components/AdvancedCourses'
+import { FinishedProjects } from './components/FinishedProjects'
 
 export default function App() {
   return (
@@ -20,12 +29,16 @@ export default function App() {
             </div>
           </Link>
 
-          <nav className="flex gap-4">
-            <Link to="/" className="text-sm text-indigo-600">Home</Link>
-            <Link to="/courses" className="text-sm">Courses</Link>
-            <Link to="/subscription" className="text-sm">Premium</Link>
-            <Link to="/admin" className="text-sm text-red-600">Admin</Link>
-          </nav>
+        
+          <nav className="flex gap-4 items-center">
+  <Link to="/" className="text-sm text-indigo-600 transition-all duration-300 hover:text-indigo-800 hover:-translate-y-1 inline-block">Home</Link>
+  <Link to="/courses" className="text-sm transition-all duration-300 hover:text-indigo-600 hover:-translate-y-1 inline-block">Programmes</Link>
+
+  <Departments />   {/* ✅ NEW */}
+
+  <Link to="/subscription" className="text-sm transition-all duration-300 hover:text-indigo-600 hover:-translate-y-1 inline-block">Premium</Link>
+  <Link to="/admin" className="text-sm text-red-600 transition-all duration-300 hover:text-red-800 hover:-translate-y-1 inline-block">Admin</Link>
+</nav>
         </div>
       </header>
 
@@ -33,9 +46,17 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/courses" element={<CourseList />} />
+          <Route path="/courses/regular" element={<RegularCourses />} />
+          <Route path="/courses/advanced" element={<AdvancedCourses />} />
           <Route path="/course/:stream/:id" element={<CourseDetail />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/subscription" element={<Subscription />} />
+          <Route path="/finished-projects" element={<FinishedProjects />} />
+          <Route path="/departments" element={<DepartmentsOverview />} />
+          <Route path="/departments/btech" element={<BTech />} />
+<Route path="/departments/mca" element={<MCA />} />
+<Route path="/departments/mba" element={<MBA />} />
+<Route path="/departments/ai" element={<AI />} />
 
         </Routes>
       </main>

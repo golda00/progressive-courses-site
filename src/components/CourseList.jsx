@@ -1,31 +1,32 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { getCourses } from '../utils/storage'
 
-export function CourseList(){
-  const data = getCourses('COURSES') || []
+export function CourseList() {
+  const tiers = [
+    { 
+      title: "Regular Programmes", 
+      link: "/courses/regular",
+      desc: "Explore our foundational curriculum spanning across essential technology skills and concepts."
+    },
+    { 
+      title: "Advanced Programmes", 
+      link: "/courses/advanced",
+      desc: "Deep-dive specialization courses for those looking to conquer next-level industry challenges."
+    }
+  ]
 
   return (
     <section>
-      <h2 className="text-2xl font-bold mb-4">Courses</h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {data.map(c => (
-          <div key={c.id} className="bg-white p-4 rounded shadow flex flex-col hover:shadow-md transition">
-            <div className="flex justify-between items-start">
-              <div>
-                <h3 className="font-semibold">{c.title}</h3>
-                <div className="text-sm text-gray-500">{c.duration} • {c.level}</div>
-              </div>
-              <div className="text-xs text-gray-400">{(c.tags||[]).join(', ')}</div>
-            </div>
-
-            <p className="text-sm text-gray-700 my-3">{c.oneliner}</p>
-
-            <div className="mt-auto flex gap-2">
-              <Link to={`/course/COURSES/${c.id}`} className="px-3 py-2 bg-indigo-600 text-white rounded">View Syllabus</Link>
-              <button onClick={() => window.print()} className="px-3 py-2 border rounded">Print</button>
-            </div>
-          </div>
+      <h1 className="text-3xl font-bold mb-6 text-center text-gray-800">Programmes</h1>
+      <p className="text-center text-gray-600 mb-10 max-w-2xl mx-auto">
+        Choose a course tier below to browse detailed syllabi and available programs.
+      </p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
+        {tiers.map((t, i) => (
+          <Link key={i} to={t.link} className="flex flex-col items-center justify-center p-8 bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-lg hover:border-indigo-500 transform hover:-translate-y-1 transition-all duration-300">
+            <h3 className="text-2xl font-semibold text-indigo-700 text-center mb-3">{t.title}</h3>
+            <p className="text-center text-gray-600 text-sm">{t.desc}</p>
+          </Link>
         ))}
       </div>
     </section>

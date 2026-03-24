@@ -1,26 +1,37 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 export function Subscription() {
   const features = [
     {
-      title: "Internship",
-      desc: "Gain hands-on, mentor-led internship opportunities with partner companies. Work on real projects, get weekly feedback, and build a portfolio-ready project."
+      title: "Internship Program",
+      hours: "Flexible Hours",
     },
     {
       title: "Aptitude Training",
-      desc: "Structured aptitude sessions covering quantitative, logical reasoning, verbal ability and problem solving — designed for placement tests and competitive exams."
+      hours: "50 Hours",
     },
     {
-      title: "Placement Support for Final Years",
-      desc: "Personalized placement assistance: resume reviews, mock interviews, company shortlists, and dedicated placement coordinators to help final-year students secure interviews."
+      title: "Placement Support",
+      hours: "Continuous",
     },
     {
-      title: "Special Invitation for Tech Talks",
-      desc: "Exclusive invites to expert tech talks, panel discussions, and webinars led by industry professionals and alumni — live Q&A and networking opportunities."
+      title: "Course Notes & Study Material",
+      hours: "Demo Note",
     },
     {
-      title: "Global Certification Pathways (10–20% Offer)",
-      desc: "Access partner-led global certification programs with an exclusive 10–20% discount for members. Guided learning paths and capstone projects to validate your skills."
+      title: "Tech Talks & Webinars",
+      hours: "Bi-weekly",
+    },
+    {
+      title: "Global Certification Pathways",
+      hours: "Self-paced",
+    },
+    {
+      title: "Finished Projects",
+      hours: "Demo Code & Examples",
+      internalRouterLink: "/finished-projects",
+      linkText: "View Projects",
     }
   ];
 
@@ -34,31 +45,38 @@ export function Subscription() {
           Unlock exclusive advantages for students and institutions through our membership plans.
         </p>
 
-        <div className="space-y-6">
+        <div className="space-y-4">
           {features.map((f, i) => (
-            <article
-              key={i}
-              className="w-full bg-white border border-gray-200 rounded-xl p-6 md:p-8 shadow-sm hover:shadow-md transition"
-            >
-              <div className="flex items-start gap-4">
-                <div className="flex-shrink-0">
-                  <div className="h-12 w-12 rounded-md bg-indigo-50 flex items-center justify-center text-indigo-600 font-semibold">
-                    {String(i + 1)}
-                  </div>
+            <div key={i} className="flex flex-col md:flex-row md:items-center justify-between p-4 bg-white border border-gray-200 rounded shadow-sm hover:shadow-md transition">
+              <div className="flex items-center gap-4 mb-4 md:mb-0">
+                <div className="h-10 w-10 flex-shrink-0 rounded bg-indigo-50 flex items-center justify-center text-indigo-600 font-bold">
+                  {i + 1}
                 </div>
-
-                <div className="flex-1">
-                  <h2 className="text-xl font-semibold text-gray-800 mb-2">{f.title}</h2>
-                  <p className="text-gray-600 leading-relaxed">{f.desc}</p>
+                <div>
+                  <h3 className="text-lg font-semibold text-gray-800">{f.title}</h3>
+                  <p className="text-sm text-gray-500 mt-1">{f.hours} • Premium Access</p>
                 </div>
               </div>
-            </article>
+              {f.link ? (
+                <a href={f.link} target="_blank" rel="noopener noreferrer" className="flex-shrink-0 px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded hover:bg-indigo-700 transition">
+                  {f.linkText}
+                </a>
+              ) : f.internalRouterLink ? (
+                <Link to={f.internalRouterLink} className="flex-shrink-0 px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded hover:bg-indigo-700 transition">
+                  {f.linkText}
+                </Link>
+              ) : (
+                <button className="flex-shrink-0 px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded hover:bg-indigo-700 transition">
+                  View Details
+                </button>
+              )}
+            </div>
           ))}
         </div>
 
         <div className="text-center mt-10">
-          <button className="px-6 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition">
-            View Membership Plans
+          <button className="px-6 py-2 bg-indigo-800 text-white font-semibold rounded-md hover:bg-indigo-900 transition">
+            Subscribe Now
           </button>
         </div>
       </div>
