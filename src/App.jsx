@@ -14,6 +14,7 @@ import { DepartmentsOverview } from './components/DepartmentsOverview'
 import { RegularCourses } from './components/RegularCourses'
 import { AdvancedCourses } from './components/AdvancedCourses'
 import { FinishedProjects } from './components/FinishedProjects'
+import { Notes } from './components/Notes'
 
 export default function App() {
   return (
@@ -51,6 +52,7 @@ export default function App() {
           <Route path="/course/:stream/:id" element={<CourseDetail />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/subscription" element={<Subscription />} />
+          <Route path="/notes" element={<Notes />} />
           <Route path="/finished-projects" element={<FinishedProjects />} />
           <Route path="/departments" element={<DepartmentsOverview />} />
           <Route path="/departments/btech" element={<BTech />} />

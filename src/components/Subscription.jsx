@@ -17,9 +17,9 @@ export function Subscription() {
     },
     {
       title: "Course Notes & Study Material",
-      hours: "DataScience and ML, AI using Python",
-      link: "/DataScience_ML_AI_Python_Notes.pdf",
-      linkText: "View PDF",
+      hours: "Premium Notes Library",
+      internalRouterLink: "/notes",
+      linkText: "View Notes",
     },
     {
       title: "Tech Talks & Webinars",

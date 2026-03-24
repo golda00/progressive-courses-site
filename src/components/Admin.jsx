@@ -10,7 +10,7 @@ export function Admin(){
   const [data, setData] = useState({COURSES:[]})
   const [editing, setEditing] = useState(null)
 
-  useEffect(()=> {
+  useEffect(()=>{
     const all = loadAllCourses()
     setData(all)
   },[])
@@ -18,16 +18,6 @@ export function Admin(){
   function startNew(){
     setEditing({ id: uid(), title:'New Course', duration:'40 hours', tags:[], outcome:'', level:'Beginner', oneliner:'', modules:[], capstone:'' })
   }
-
-  // Deduplicate advanced courses
-  const allAdvanced = [...btechCourses, ...mcaCourses, ...mbaCourses, ...aiCourses];
-  const uniqueCoursesMap = new Map();
-  allAdvanced.forEach(c => {
-    if (!uniqueCoursesMap.has(c.title)) {
-      uniqueCoursesMap.set(c.title, c);
-    }
-  });
-  const advancedCourses = Array.from(uniqueCoursesMap.values());
 
   function saveCourse(course){
     const copy = {...data}
@@ -45,42 +35,50 @@ export function Admin(){
     saveAllCourses(copy)
   }
 
+  // Build unified deduplicated list: regular courses first, then advanced (skip titles already in regular)
+  const regularCourses = data['COURSES'] || [];
+  const regularTitles = new Set(regularCourses.map(c => c.title));
+  const allAdvanced = [...btechCourses, ...mcaCourses, ...mbaCourses, ...aiCourses];
+  const seenTitles = new Set(regularTitles);
+  const uniqueAdvanced = [];
+  allAdvanced.forEach(c => {
+    if (!seenTitles.has(c.title)) {
+      seenTitles.add(c.title);
+      uniqueAdvanced.push(c);
+    }
+  });
+
+  const allCourses = [
+    ...regularCourses.map(c => ({ ...c, _editable: true })),
+    ...uniqueAdvanced.map(c => ({ ...c, _editable: false }))
+  ];
+
   return (
     <div className="bg-white p-6 rounded shadow">
-      <h2 className="text-xl font-semibold">Admin — Edit Courses</h2>
-      <p className="text-sm text-gray-600 mt-1">Changes are saved locally (localStorage). For multi-user editing, replace storage utils with Firebase / Airtable.</p>
+      <h2 className="text-xl font-semibold">Admin — All Courses</h2>
+      <p className="text-sm text-gray-600 mt-1">Regular courses are editable. Advanced programme courses are managed in code files.</p>
 
       <div className="mt-4 flex gap-2">
         <button onClick={startNew} className="ml-auto px-3 py-1 bg-green-600 text-white rounded">+ New Course</button>
       </div>
 
       <div className="mt-4">
-        <h3 className="font-semibold text-gray-700 mb-2 mt-4">Regular Courses (Editable)</h3>
         <ul className="space-y-2">
-          {(data['COURSES']||[]).map(c=>(
-            <li key={c.id} className="flex items-center justify-between p-2 border rounded">
+          {allCourses.map((c, idx)=>(
+            <li key={c.id || idx} className="flex items-center justify-between p-2 border rounded">
               <div>
                 <div className="font-medium">{c.title}</div>
-                <div className="text-xs text-gray-500">{c.duration} • {c.level}</div>
+                <div className="text-xs text-gray-500">{c.duration || c.hours} • {c.level || 'Core Subject'}</div>
               </div>
               <div className="flex gap-2">
-                <button onClick={()=>setEditing(c)} className="px-2 py-1 border rounded">Edit</button>
-                <button onClick={()=>deleteCourse(c.id)} className="px-2 py-1 border rounded text-red-600">Delete</button>
-              </div>
-            </li>
-          ))}
-        </ul>
-
-        <h3 className="font-semibold text-gray-700 mb-2 mt-8">Advanced Programmes (Read-Only)</h3>
-        <ul className="space-y-2">
-          {advancedCourses.map((c, idx)=>(
-            <li key={idx} className="flex items-center justify-between p-2 border rounded bg-gray-50">
-              <div>
-                <div className="font-medium text-gray-800">{c.title}</div>
-                <div className="text-xs text-gray-500">{c.hours} • Core Subject</div>
-              </div>
-              <div className="flex gap-2 items-center">
-                <span className="text-xs text-gray-400 italic px-2">Data stored in code (Read-Only)</span>
+                {c._editable ? (
+                  <>
+                    <button onClick={()=>setEditing(c)} className="px-2 py-1 border rounded">Edit</button>
+                    <button onClick={()=>deleteCourse(c.id)} className="px-2 py-1 border rounded text-red-600">Delete</button>
+                  </>
+                ) : (
+                  <span className="text-xs text-gray-400 italic px-2">Stored in code</span>
+                )}
               </div>
             </li>
           ))}
