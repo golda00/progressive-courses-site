@@ -1,5 +1,88 @@
 export const mbaCourses = [
   {
+    title: "Advanced Excel & Automation for Data Professionals",
+    hours: "50 hours",
+    modules: [
+      {
+        title: "Advanced Excel Functions & Data Manipulation",
+        hours: 10,
+        description: "Advanced formulas, dynamic arrays, lookups and error-proof data handling techniques.",
+        topics: [
+          "XLOOKUP, INDEX-MATCH, FILTER, OFFSET",
+          "Dynamic arrays: SORT, UNIQUE, SEQUENCE, LAMBDA",
+          "IFS, SWITCH and optimized conditional workflows",
+          "Text transformations: TEXTSPLIT, REGEX functions",
+          "Error tracing and formula auditing"
+        ],
+        handsOn: "Build dynamic formula-driven business KPI worksheets using real operational datasets."
+      },
+      {
+        title: "Data Modeling with Power Query & Power Pivot",
+        hours: 10,
+        description: "Relational data modeling and ETL automation inside Excel.",
+        topics: [
+          "ETL with Power Query (merge, unpivot, transformations)",
+          "Live connection to SQL, CSVs and Web APIs",
+          "Data Model relationships and cardinality",
+          "DAX basics: CALCULATE, FILTER and evaluation context"
+        ],
+        handsOn: "Create a live-refreshing analytical data model combining multiple enterprise data sources."
+      },
+      {
+        title: "Dashboards, BI Reporting & Interactive Visuals",
+        hours: 10,
+        description: "Interactive business reporting and data storytelling with enterprise standards.",
+        topics: [
+          "PivotTable & PivotChart mastery",
+          "Slicers, timelines and dynamic KPIs",
+          "Drill-down charts and scenario analysis",
+          "Visualization best practices for executives",
+          "Workbook access control and secure sharing"
+        ],
+        handsOn: "Design a professional dashboard with role-based interactivity and update automation."
+      },
+      {
+        title: "Automation with VBA, Macros & Office Scripts",
+        hours: 12,
+        description: "Automate reporting pipelines using on-premise and cloud-based scripting.",
+        topics: [
+          "Macro recording, editing, optimizing",
+          "VBA logic: loops, objects, events",
+          "User forms for guided data entry",
+          "Error handling and execution performance",
+          "Office Scripts automation for Excel Online",
+          "Automated reminders, formatting and report distribution"
+        ],
+        handsOn: "Build a One-Click Report Generator using VBA forms + validation + formatting automation."
+      },
+      {
+        title: "Workflow Integration & Data Governance",
+        hours: 4,
+        description: "Integrate Excel into enterprise workflows with proper governance and controls.",
+        topics: [
+          "Excel + Power Automate cloud workflows",
+          "SharePoint & OneDrive collaboration",
+          "Data confidentiality and permissions",
+          "Audit logs & approval tracking",
+          "Data lifecycle compliance"
+        ],
+        handsOn: "Create an automated review and approval system triggered on data refresh."
+      },
+      {
+        title: "Capstone Project — Automated Business Analytics System",
+        hours: 4,
+        description: "Implement end-to-end reporting automation with live data connectivity and executive dashboards.",
+        topics: [
+          "Power Query live data model",
+          "KPI-driven BI dashboard",
+          "Auto-refresh and automated report distribution",
+          "Performance analysis and stakeholder presentation"
+        ],
+        handsOn: "Deliver a fully automated dashboard solution with VBA/Office-Scripts and business insights presentation."
+      }
+    ]
+  },
+  {
   title: "Financial Modeling & Strategic Valuation with Excel & Power BI",
   hours: "42 Hours",
   syllabus: [

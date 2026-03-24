@@ -5,11 +5,11 @@ export function Subscription() {
   const features = [
     {
       title: "Internship Program",
-      hours: "Flexible Hours",
+      hours: "Course-based",
     },
     {
       title: "Aptitude Training",
-      hours: "50 Hours",
+      hours: "Supportive",
     },
     {
       title: "Placement Support",

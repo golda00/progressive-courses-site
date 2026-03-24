@@ -28,7 +28,7 @@ export function Home() {
           >
             <h3 className="text-xl font-semibold text-gray-800">Programmes</h3>
             <p className="text-sm text-gray-600 mt-2">
-              Browse curated 50-hour course modules, view detailed module-wise syllabi and enroll in hands-on projects.
+              Browse curated course modules, view detailed module-wise syllabi and enroll in hands-on projects.
             </p>
           </Link>
 

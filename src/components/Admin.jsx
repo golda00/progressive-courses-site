@@ -1,6 +1,10 @@
 import React, { useEffect, useState } from 'react'
 import { loadAllCourses, saveAllCourses } from '../utils/storage'
 import { uid } from '../utils/uid'
+import { btechCourses } from '../data/syllabuses/btech'
+import { mcaCourses } from '../data/syllabuses/mca'
+import { mbaCourses } from '../data/syllabuses/mba'
+import { aiCourses } from '../data/syllabuses/ai'
 
 export function Admin(){
   const [data, setData] = useState({COURSES:[]})
@@ -14,6 +18,16 @@ export function Admin(){
   function startNew(){
     setEditing({ id: uid(), title:'New Course', duration:'40 hours', tags:[], outcome:'', level:'Beginner', oneliner:'', modules:[], capstone:'' })
   }
+
+  // Deduplicate advanced courses
+  const allAdvanced = [...btechCourses, ...mcaCourses, ...mbaCourses, ...aiCourses];
+  const uniqueCoursesMap = new Map();
+  allAdvanced.forEach(c => {
+    if (!uniqueCoursesMap.has(c.title)) {
+      uniqueCoursesMap.set(c.title, c);
+    }
+  });
+  const advancedCourses = Array.from(uniqueCoursesMap.values());
 
   function saveCourse(course){
     const copy = {...data}
@@ -41,6 +55,7 @@ export function Admin(){
       </div>
 
       <div className="mt-4">
+        <h3 className="font-semibold text-gray-700 mb-2 mt-4">Regular Courses (Editable)</h3>
         <ul className="space-y-2">
           {(data['COURSES']||[]).map(c=>(
             <li key={c.id} className="flex items-center justify-between p-2 border rounded">
@@ -51,6 +66,21 @@ export function Admin(){
               <div className="flex gap-2">
                 <button onClick={()=>setEditing(c)} className="px-2 py-1 border rounded">Edit</button>
                 <button onClick={()=>deleteCourse(c.id)} className="px-2 py-1 border rounded text-red-600">Delete</button>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <h3 className="font-semibold text-gray-700 mb-2 mt-8">Advanced Programmes (Read-Only)</h3>
+        <ul className="space-y-2">
+          {advancedCourses.map((c, idx)=>(
+            <li key={idx} className="flex items-center justify-between p-2 border rounded bg-gray-50">
+              <div>
+                <div className="font-medium text-gray-800">{c.title}</div>
+                <div className="text-xs text-gray-500">{c.hours} • Core Subject</div>
+              </div>
+              <div className="flex gap-2 items-center">
+                <span className="text-xs text-gray-400 italic px-2">Data stored in code (Read-Only)</span>
               </div>
             </li>
           ))}
