@@ -15,6 +15,9 @@ import { RegularCourses } from './components/RegularCourses'
 import { AdvancedCourses } from './components/AdvancedCourses'
 import { FinishedProjects } from './components/FinishedProjects'
 import { Notes } from './components/Notes'
+import { OtherCourses } from './components/OtherCourses'
+import { AcademicMastery } from './components/AcademicMastery'
+import { ProfessionalExcellence } from './components/ProfessionalExcellence'
 
 export default function App() {
   return (
@@ -47,6 +50,9 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/courses" element={<CourseList />} />
+          <Route path="/courses/explore" element={<OtherCourses />} />
+          <Route path="/courses/academic-mastery" element={<AcademicMastery />} />
+          <Route path="/courses/professional-excellence" element={<ProfessionalExcellence />} />
           <Route path="/courses/regular" element={<RegularCourses />} />
           <Route path="/courses/advanced" element={<AdvancedCourses />} />
           <Route path="/course/:stream/:id" element={<CourseDetail />} />
