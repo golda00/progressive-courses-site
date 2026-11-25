@@ -18,6 +18,7 @@ import { Notes } from './components/Notes'
 import { OtherCourses } from './components/OtherCourses'
 import { AcademicMastery } from './components/AcademicMastery'
 import { ProfessionalExcellence } from './components/ProfessionalExcellence'
+import { TechPool } from './components/TechPool'
 
 export default function App() {
   return (
@@ -53,6 +54,7 @@ export default function App() {
           <Route path="/courses/explore" element={<OtherCourses />} />
           <Route path="/courses/academic-mastery" element={<AcademicMastery />} />
           <Route path="/courses/professional-excellence" element={<ProfessionalExcellence />} />
+          <Route path="/courses/tech-pool" element={<TechPool />} />
           <Route path="/courses/regular" element={<RegularCourses />} />
           <Route path="/courses/advanced" element={<AdvancedCourses />} />
           <Route path="/course/:stream/:id" element={<CourseDetail />} />

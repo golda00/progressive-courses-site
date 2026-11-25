@@ -19,6 +19,15 @@ const CompassIcon = () => (
   </svg>
 )
 
+const HorizonBubblesIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <circle cx="8" cy="10" r="4.5" strokeWidth={1.4} />
+    <circle cx="17" cy="7.5" r="3" strokeWidth={1.4} />
+    <circle cx="16.5" cy="16.5" r="3.5" strokeWidth={1.4} />
+    <circle cx="7.5" cy="18" r="2" strokeWidth={1.4} />
+  </svg>
+)
+
 export function CourseList() {
   const programmes = [
     {
@@ -37,6 +46,15 @@ export function CourseList() {
       desc: "10 industry-aligned 100-hour certification courses — from AI Engineering to DevOps, Cybersecurity, and more. Built to fast-track your career.",
       icon: <StarIcon />,
       accentColor: "violet",
+      comingSoon: false,
+    },
+    {
+      title: "DeepTech Horizon Pool",
+      link: "/courses/tech-pool",
+      badge: "2026–2027 Tech Pool",
+      desc: "Explore 5 interactive domain bubbles flooded with cutting-edge topics — progressing from Scratch to High-End across Full-Stack, ML, Frontier AI, Languages & Data Science.",
+      icon: <HorizonBubblesIcon />,
+      accentColor: "emerald",
       comingSoon: false,
     },
     {
@@ -63,6 +81,12 @@ export function CourseList() {
       badge: "bg-violet-50 border-violet-200 text-violet-500",
       arrow: "text-violet-600",
     },
+    emerald: {
+      border: "hover:border-emerald-400",
+      text: "text-emerald-600",
+      badge: "bg-emerald-50 border-emerald-200 text-emerald-600",
+      arrow: "text-emerald-600",
+    },
     sky: {
       border: "hover:border-sky-400",
       text: "text-sky-600",
@@ -78,7 +102,7 @@ export function CourseList() {
         Choose a programme pathway below to explore curated syllabi, structured modules, and available tracks.
       </p>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
         {programmes.map((p, i) => {
           const accent = accentMap[p.accentColor]
           return (
