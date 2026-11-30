@@ -52,7 +52,7 @@ export function CourseList() {
       title: "DeepTech Horizon Pool",
       link: "/courses/tech-pool",
       badge: "2026–2027 Tech Pool",
-      desc: "Explore 5 interactive domain bubbles flooded with cutting-edge topics — progressing from Scratch to High-End across Full-Stack, ML, Frontier AI, Languages & Data Science.",
+      desc: "Explore 10 interactive domain bubbles flooded with cutting-edge topics — progressing from Scratch to High-End across Full-Stack, ML, Frontier AI, Cloud, Mobile, Cybersecurity, UI/UX & CAD, Blockchain & more.",
       icon: <HorizonBubblesIcon />,
       accentColor: "emerald",
       comingSoon: false,

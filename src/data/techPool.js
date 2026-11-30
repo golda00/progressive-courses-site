@@ -1,16 +1,17 @@
 // Modern Technology Topic Pool (2026–2027)
 // Structured Progression from Scratch Fundamentals to High-End Industry Practice
+import { techDomainsTier2 } from './techPoolTier2'
 
 export const techPoolMeta = {
   title: 'DeepTech Horizon Pool',
   subtitle: 'Modern Technology Topic Pool (2026–2027)',
   tagline:
-    'Structured progression from scratch fundamentals to high-end industry practice across Full-Stack, Machine Learning, Frontier AI, Programming Languages, and Data Science & Analytics.',
+    'Structured progression from scratch fundamentals to high-end industry practice across 10 core domains: Full-Stack, Machine Learning, Frontier AI, Languages, Data Science, Cloud Computing, Mobile Apps, Cybersecurity, UI/UX & CAD, and Blockchain.',
   usageNote:
-    'Each domain progresses sequentially from foundational "scratch" concepts to advanced production engineering and emerging 2026–2027 industry practices. Many frameworks and tools listed within a tier are competing ecosystem alternatives — master one primary stack deeply per layer while maintaining architectural awareness of the broader landscape.',
+    'Each domain progresses sequentially from foundational "scratch" concepts to advanced production engineering and emerging 2026–2027 industry practices. Many frameworks and tools listed within a tier are competing or complementary ecosystem options — master one primary stack deeply per layer while maintaining architectural awareness of the broader landscape.',
 }
 
-export const techDomains = [
+const techDomainsTier1 = [
   {
     id: 'fullstack',
     catchyName: 'Full-Stack Web Engineering',
@@ -1341,4 +1342,6 @@ export const techDomains = [
       },
     ],
   },
-]
+].map(d => ({ ...d, poolTier: 1 }))
+
+export const techDomains = [...techDomainsTier1, ...techDomainsTier2]

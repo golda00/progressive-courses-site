@@ -28,6 +28,31 @@ const domainIcons = {
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
     </svg>
   ),
+  'cloud-computing': (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+    </svg>
+  ),
+  'mobile-development': (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+    </svg>
+  ),
+  cybersecurity: (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+    </svg>
+  ),
+  'design-cad': (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+    </svg>
+  ),
+  blockchain: (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+    </svg>
+  ),
 }
 
 const themeStyles = {
@@ -116,6 +141,91 @@ const themeStyles = {
     subCardBg: 'bg-gradient-to-br from-white to-sky-50/40 border-sky-100',
     accentDot: 'bg-sky-500',
   },
+  cyan: {
+    bubbleBg: 'from-cyan-50 via-white to-sky-50/80',
+    activeRing: 'ring-2 ring-cyan-500 border-cyan-400 shadow-lg shadow-cyan-100',
+    idleBorder: 'border-cyan-200/80 hover:border-cyan-400 hover:shadow-md',
+    iconBg: 'bg-cyan-600 text-white shadow-cyan-200',
+    orb: 'bg-cyan-400/15',
+    badge: 'bg-cyan-100/90 text-cyan-800 border-cyan-200',
+    miniPill: 'bg-white/90 text-cyan-800 border-cyan-200/80',
+    panelBorder: 'border-cyan-200',
+    panelHeader: 'from-cyan-600 via-sky-600 to-blue-600',
+    pillActive: 'bg-cyan-600 text-white border-cyan-600',
+    pillIdle: 'bg-white text-gray-600 border-gray-200 hover:border-cyan-300 hover:text-cyan-700',
+    topicChip: 'bg-cyan-50/70 text-cyan-950 border-cyan-200/80 hover:bg-cyan-600 hover:text-white hover:border-cyan-600',
+    groupTag: 'text-cyan-800 bg-cyan-100/70',
+    subCardBg: 'bg-gradient-to-br from-white to-cyan-50/40 border-cyan-100',
+    accentDot: 'bg-cyan-500',
+  },
+  teal: {
+    bubbleBg: 'from-teal-50 via-white to-emerald-50/80',
+    activeRing: 'ring-2 ring-teal-500 border-teal-400 shadow-lg shadow-teal-100',
+    idleBorder: 'border-teal-200/80 hover:border-teal-400 hover:shadow-md',
+    iconBg: 'bg-teal-600 text-white shadow-teal-200',
+    orb: 'bg-teal-400/15',
+    badge: 'bg-teal-100/90 text-teal-800 border-teal-200',
+    miniPill: 'bg-white/90 text-teal-800 border-teal-200/80',
+    panelBorder: 'border-teal-200',
+    panelHeader: 'from-teal-600 via-emerald-600 to-cyan-600',
+    pillActive: 'bg-teal-600 text-white border-teal-600',
+    pillIdle: 'bg-white text-gray-600 border-gray-200 hover:border-teal-300 hover:text-teal-700',
+    topicChip: 'bg-teal-50/70 text-teal-950 border-teal-200/80 hover:bg-teal-600 hover:text-white hover:border-teal-600',
+    groupTag: 'text-teal-800 bg-teal-100/70',
+    subCardBg: 'bg-gradient-to-br from-white to-teal-50/40 border-teal-100',
+    accentDot: 'bg-teal-500',
+  },
+  rose: {
+    bubbleBg: 'from-rose-50 via-white to-red-50/80',
+    activeRing: 'ring-2 ring-rose-500 border-rose-400 shadow-lg shadow-rose-100',
+    idleBorder: 'border-rose-200/80 hover:border-rose-400 hover:shadow-md',
+    iconBg: 'bg-rose-600 text-white shadow-rose-200',
+    orb: 'bg-rose-400/15',
+    badge: 'bg-rose-100/90 text-rose-800 border-rose-200',
+    miniPill: 'bg-white/90 text-rose-800 border-rose-200/80',
+    panelBorder: 'border-rose-200',
+    panelHeader: 'from-rose-600 via-red-600 to-orange-600',
+    pillActive: 'bg-rose-600 text-white border-rose-600',
+    pillIdle: 'bg-white text-gray-600 border-gray-200 hover:border-rose-300 hover:text-rose-700',
+    topicChip: 'bg-rose-50/70 text-rose-950 border-rose-200/80 hover:bg-rose-600 hover:text-white hover:border-rose-600',
+    groupTag: 'text-rose-800 bg-rose-100/70',
+    subCardBg: 'bg-gradient-to-br from-white to-rose-50/40 border-rose-100',
+    accentDot: 'bg-rose-500',
+  },
+  fuchsia: {
+    bubbleBg: 'from-fuchsia-50 via-white to-pink-50/80',
+    activeRing: 'ring-2 ring-fuchsia-500 border-fuchsia-400 shadow-lg shadow-fuchsia-100',
+    idleBorder: 'border-fuchsia-200/80 hover:border-fuchsia-400 hover:shadow-md',
+    iconBg: 'bg-fuchsia-600 text-white shadow-fuchsia-200',
+    orb: 'bg-pink-400/15',
+    badge: 'bg-fuchsia-100/90 text-fuchsia-800 border-fuchsia-200',
+    miniPill: 'bg-white/90 text-fuchsia-800 border-fuchsia-200/80',
+    panelBorder: 'border-fuchsia-200',
+    panelHeader: 'from-fuchsia-600 via-pink-600 to-purple-600',
+    pillActive: 'bg-fuchsia-600 text-white border-fuchsia-600',
+    pillIdle: 'bg-white text-gray-600 border-gray-200 hover:border-fuchsia-300 hover:text-fuchsia-700',
+    topicChip: 'bg-fuchsia-50/70 text-fuchsia-950 border-fuchsia-200/80 hover:bg-fuchsia-600 hover:text-white hover:border-fuchsia-600',
+    groupTag: 'text-fuchsia-800 bg-fuchsia-100/70',
+    subCardBg: 'bg-gradient-to-br from-white to-fuchsia-50/40 border-fuchsia-100',
+    accentDot: 'bg-fuchsia-500',
+  },
+  cobalt: {
+    bubbleBg: 'from-blue-50 via-white to-slate-100/90',
+    activeRing: 'ring-2 ring-blue-600 border-blue-500 shadow-lg shadow-blue-100',
+    idleBorder: 'border-blue-200/80 hover:border-blue-500 hover:shadow-md',
+    iconBg: 'bg-blue-700 text-white shadow-blue-200',
+    orb: 'bg-blue-500/15',
+    badge: 'bg-blue-100/90 text-blue-800 border-blue-200',
+    miniPill: 'bg-white/90 text-blue-800 border-blue-200/80',
+    panelBorder: 'border-blue-200',
+    panelHeader: 'from-blue-700 via-indigo-700 to-slate-800',
+    pillActive: 'bg-blue-700 text-white border-blue-700',
+    pillIdle: 'bg-white text-gray-600 border-gray-200 hover:border-blue-400 hover:text-blue-700',
+    topicChip: 'bg-blue-50/70 text-blue-950 border-blue-200/80 hover:bg-blue-700 hover:text-white hover:border-blue-700',
+    groupTag: 'text-blue-800 bg-blue-100/80',
+    subCardBg: 'bg-gradient-to-br from-white to-blue-50/40 border-blue-100',
+    accentDot: 'bg-blue-600',
+  },
 }
 
 const tierBadgeStyles = {
@@ -124,10 +234,22 @@ const tierBadgeStyles = {
   3: 'bg-sky-100 text-sky-800 border-sky-200',
   4: 'bg-indigo-100 text-indigo-800 border-indigo-200',
   5: 'bg-violet-100 text-violet-800 border-violet-200',
-  6: 'bg-rose-100 text-rose-800 border-rose-200',
+  6: 'bg-fuchsia-100 text-fuchsia-800 border-fuchsia-200',
+  7: 'bg-rose-100 text-rose-800 border-rose-200',
 }
 
-const quickSearchTerms = ['Next.js', 'PyTorch', 'RAG', 'MCP', 'Rust', 'Kubernetes', 'dbt', 'LangGraph']
+const quickSearchTerms = [
+  'Next.js',
+  'PyTorch',
+  'RAG',
+  'Kubernetes',
+  'Flutter',
+  'OWASP',
+  'Figma',
+  'AutoCAD',
+  'Solidity',
+  'Terraform',
+]
 
 function countDomainTopics(domain) {
   return domain.layers.reduce(
@@ -391,10 +513,16 @@ function DomainFloodPanel({ domain, searchQuery, viewMode, showTierFilter = true
 
 export function TechPool() {
   const [activeDomainId, setActiveDomainId] = useState(techDomains[0].id)
+  const [poolFilter, setPoolFilter] = useState('all') // 'all' | 1 | 2
   const [showAllDomains, setShowAllDomains] = useState(false)
   const [viewMode, setViewMode] = useState('bubbles') // 'bubbles' | 'roadmap'
   const [searchQuery, setSearchQuery] = useState('')
   const detailRef = useRef(null)
+
+  const visibleDomains = useMemo(
+    () => (poolFilter === 'all' ? techDomains : techDomains.filter(d => d.poolTier === poolFilter)),
+    [poolFilter]
+  )
 
   const totalStats = useMemo(() => {
     const layers = techDomains.reduce((sum, d) => sum + d.layers.length, 0)
@@ -499,7 +627,7 @@ export function TechPool() {
               type="text"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              placeholder="Search any topic across all 5 bubbles (e.g., Next.js, RAG, Rust, PyTorch, dbt, Kubernetes)..."
+              placeholder={`Search any topic across all ${techDomains.length} bubbles (e.g., Next.js, RAG, Kubernetes, Flutter, OWASP, Figma, AutoCAD, Solidity)...`}
               className="w-full pl-10 pr-20 py-2.5 text-sm rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 transition"
             />
             {searchQuery && (
@@ -545,7 +673,9 @@ export function TechPool() {
                   : 'bg-white text-gray-700 border-gray-200 hover:border-emerald-400 hover:text-emerald-700'
               }`}
             >
-              {showAllDomains ? 'Showing All 5 Bubbles' : 'Flood All 5 Bubbles'}
+              {showAllDomains
+                ? `Showing All ${visibleDomains.length} Bubbles`
+                : `Flood All ${visibleDomains.length} Bubbles`}
             </button>
           </div>
         </div>
@@ -577,17 +707,40 @@ export function TechPool() {
 
       {/* Interactive Domain Bubbles Cluster */}
       <div className="mb-8">
-        <div className="flex items-center justify-between mb-3">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-gray-500">
-            Select a Technology Bubble to Dive In
-          </h2>
-          <span className="text-xs text-gray-400">
-            Click any bubble to explore its flooded topics
-          </span>
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 mb-4">
+          <div>
+            <h2 className="text-sm font-bold uppercase tracking-wider text-gray-500">
+              Select a Technology Bubble to Dive In
+            </h2>
+            <span className="text-xs text-gray-400">
+              Click any of the {techDomains.length} domain bubbles to explore its flooded topics
+            </span>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            {[
+              { id: 'all', label: `All Domains (${techDomains.length})` },
+              { id: 1, label: 'Core AI, Data & Web (5)' },
+              { id: 2, label: 'Cloud, Mobile, Cyber, Design & Web3 (5)' },
+            ].map(tab => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setPoolFilter(tab.id)}
+                className={`px-3 py-1 rounded-full text-xs font-semibold border transition ${
+                  poolFilter === tab.id
+                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                    : 'bg-white text-gray-600 border-gray-200 hover:border-indigo-300 hover:text-indigo-600'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {techDomains.map((domain, index) => {
+          {visibleDomains.map(domain => {
             const style = themeStyles[domain.theme]
             const isSelected = !showAllDomains && activeDomainId === domain.id
             const topicTotal = countDomainTopics(domain)
@@ -602,9 +755,7 @@ export function TechPool() {
                 onClick={() => handleSelectBubble(domain.id)}
                 className={`bubble-float group relative text-left rounded-[2rem] border p-5 bg-gradient-to-br ${style.bubbleBg} transition-all duration-300 overflow-hidden ${
                   isSelected ? style.activeRing : style.idleBorder
-                } ${dimmed ? 'opacity-45' : 'opacity-100'} ${
-                  index === 4 ? 'md:col-span-2 lg:col-span-1' : ''
-                }`}
+                } ${dimmed ? 'opacity-45' : 'opacity-100'}`}
               >
                 {/* Decorative floating orb inside bubble */}
                 <div
@@ -688,7 +839,7 @@ export function TechPool() {
                 </p>
               </div>
             )}
-            {techDomains
+            {(searchQuery.trim() ? techDomains : visibleDomains)
               .filter(d => !searchQuery.trim() || domainMatchCounts[d.id] > 0)
               .map(domain => (
                 <DomainFloodPanel
